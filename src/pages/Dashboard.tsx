@@ -216,6 +216,7 @@ const Dashboard = () => {
           </div>
 
           <div className="flex flex-wrap gap-3">
+            <Button asChild variant="outline"><Link to="/donar"><HeartHandshake className="h-4 w-4 mr-2"/>Donar</Link></Button>
             <Button asChild>
               <a href="https://t.me/DryandHighFiveAABot" target="_blank" rel="noreferrer">Abrir bot</a>
             </Button>

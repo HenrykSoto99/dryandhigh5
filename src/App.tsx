@@ -10,6 +10,8 @@ import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
+import Donate from "./pages/Donate";
+import DonationThanks from "./pages/DonationThanks";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +46,8 @@ const App = () => (
         <RecoveryRedirect />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/donar" element={<Donate />} />
+          <Route path="/gracias" element={<DonationThanks />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/dashboard" element={<Dashboard />} />

@@ -1,6 +1,9 @@
 import { LayoutDashboard, Users, Megaphone, Calendar, MessageSquare, AlertTriangle, FileText, Settings, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import mascotImg from "@/assets/mascot.jpg";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { HeartHandshake } from "lucide-react";
 
 export type AdminSection =
   | "dashboard"
@@ -98,6 +101,7 @@ export default function AdminSidebar({ active, onSelect, language, isOpen, crisi
               </button>
             );
           })}
+          <Button asChild variant="ghost" className="w-full justify-start text-sidebar-foreground"><Link to="/donar"><HeartHandshake className="h-4 w-4 mr-3"/>Donar</Link></Button>
         </nav>
 
         <div className="px-5 py-3 border-t border-gold/20">

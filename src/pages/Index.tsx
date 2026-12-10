@@ -4,6 +4,10 @@ import mascotImg from "@/assets/mascot.jpg";
 
 const Index = () => (
   <main className="dark min-h-screen bg-background text-foreground font-body">
+    <nav aria-label="Navegación principal" className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-border">
+      <Link to="/" className="font-display text-xl text-gold">Dry &amp; High Five</Link>
+      <div className="flex gap-2"><Button asChild variant="ghost"><Link to="/auth">Entrar</Link></Button><Button asChild variant="outline"><Link to="/donar">Donar</Link></Button></div>
+    </nav>
     <section className="min-h-screen grid lg:grid-cols-[1.05fr_0.95fr] items-center overflow-hidden">
       <div className="px-6 py-12 sm:px-10 lg:px-16 xl:px-24 space-y-8">
         <div className="inline-flex items-center gap-3 border border-gold/30 bg-card/70 px-4 py-2 rounded-full">
@@ -27,6 +31,7 @@ const Index = () => (
           <Button asChild size="lg" variant="outline" className="border-gold/40 text-gold hover:bg-gold/10">
             <Link to="/auth">Entrar / crear cuenta</Link>
           </Button>
+          <Button asChild size="lg" variant="outline"><Link to="/donar">Apoya el proyecto</Link></Button>
         </div>
 
         <div className="grid grid-cols-3 gap-3 max-w-xl pt-4">

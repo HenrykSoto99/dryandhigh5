@@ -1,5 +1,26 @@
 # Welcome to your Lovable project
 
+## Donativos con pey / CoDi
+
+Páginas: `/donar` y `/gracias`. El checkout hospedado usa la API oficial:
+- Documentación: https://docs.pey.mx/docs/api/create-payment-link/
+- Especificación: https://docs.pey.mx/openapi.json
+- Portal correcto: https://portal.pey.mx (no `portal.pey.mc`).
+
+### Configuración segura
+1. En portal.pey.mx, configura una cuenta de cobro y crea una API key vinculada a ella. Los métodos disponibles dependen de esa cuenta: CoDi requiere cuenta mexicana; tarjetas requieren la cuenta de tarjetas del proveedor. No uses las cuentas de prueba de terceros de los tutoriales: el dinero no se devuelve.
+2. Guarda `CODI_API_KEY` en Lovable Cloud → Secrets mediante el formulario seguro. No la pegues en el chat, GitHub, `.env` del cliente ni variables `VITE_`.
+3. Despliega la función `donation-checkout`. No requiere merchant ID: la cuenta está vinculada a la clave. `.env.example` documenta variables sin credenciales. No se usa webhook: se consulta `GET /payment-link/{id}` desde Cloud y solo `PAID` confirma el donativo.
+4. Realiza una prueba autorizada con un monto pequeño y tu propia cuenta de cobro; comprueba cobro, retorno, cancelación y confirmación. Los cobros de pey son reales; no hay un modo de prueba inventado.
+
+### Netlify
+Netlify sirve únicamente el frontend; la clave permanece en Cloud, no debes agregarla a las variables del sitio. Usa comando de build `bun run build` y carpeta `dist`. `public/_redirects` permite abrir `/donar` y `/gracias` directamente. Las variables públicas de conexión de la app conservan su configuración actual. El dominio de Netlify indicado está permitido en la función; para otro dominio actualiza la lista permitida y vuelve a desplegarla.
+
+### Privacidad, verificación y pendientes
+El anonimato omite nombre y correo al enviar metadata; no oculta identidad bancaria al proveedor. No se guardan números de tarjeta ni se publican dedicatorias. El navegador conserva solamente el ID y una firma de referencia para verificar el resultado, no datos del donante. Si se borra ese almacenamiento o se abre otro navegador, la página no da por pagado un donativo sin referencia. Cambiar la API key invalida las firmas previas; consulta esos pagos en pey.
+
+TODO antes de lanzar: publicar aviso de privacidad, términos y política de devoluciones aprobados por el propietario; completar una prueba real con la cuenta de cobro activa. La función no es un mecanismo de protección anti-bots: el origen permitido no autentica al remitente; evalúa protección anti-abuso con el proveedor antes de campañas públicas masivas. Si se requiere webhook más adelante, implementar firma según documentación vigente y persistencia idempotente antes de activarlo; no hay un endpoint ficticio.
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
