@@ -45,9 +45,9 @@ describe("sign-in regressions", () => {
   });
 
   it("submits existing passwords without imposing signup length rules", async () => {
-    const { getByLabel, getByRole } = render(<MemoryRouter><Auth /></MemoryRouter>);
-    fireEvent.change(getByLabel("Email"), { target: { value: "member@example.com" } });
-    fireEvent.change(getByLabel("Contraseña"), { target: { value: "abc123" } });
+    const { getByLabelText, getByRole } = render(<MemoryRouter><Auth /></MemoryRouter>);
+    fireEvent.change(getByLabelText("Email"), { target: { value: "member@example.com" } });
+    fireEvent.change(getByLabelText("Contraseña"), { target: { value: "abc123" } });
     fireEvent.click(getByRole("button", { name: "Iniciar Sesión" }));
     await waitFor(() => expect(mocks.password).toHaveBeenCalledWith({ email: "member@example.com", password: "abc123" }));
   });
