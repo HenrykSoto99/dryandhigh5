@@ -8,10 +8,11 @@
 // but the landing page renders.
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
+import { brokeredPreviewStorage } from "./previewAuthStorage";
 
 const FALLBACK_URL = "https://pklpmvejnvyhwwpwqmoj.supabase.co";
 const FALLBACK_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrbHBtdmVqbnZ5aHd3cHdxbW9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDQyMTksImV4cCI6MjA4OTA4MDIxOX0.gyAvSFw5J7O8TBqqBbLCAeaE-d2SeQWOQJByF6QITEU";
+  "sb_publishable_YIQHkUAZl3J8JsaaGIoNAg_y3sfTLZI";
 
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 const SUPABASE_URL = env.VITE_SUPABASE_URL || FALLBACK_URL;
@@ -26,7 +27,7 @@ if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_PUBLISHABLE_KEY) {
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    storage: typeof window !== "undefined" ? window.localStorage : undefined,
+    storage: brokeredPreviewStorage(),
     persistSession: true,
     autoRefreshToken: true,
   },

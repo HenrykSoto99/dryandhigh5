@@ -1,3 +1,7 @@
+# Acceso a la app
+- [ ] Corregir bloqueo de sesión, Google y comprobación visual de contraseña.
+- [ ] Verificar acceso en Netlify y documentar cualquier autorización externa pendiente.
+
 # Donativos
 - [x] Crear página Donar, accesos y agradecimiento con estados claros.
 - [x] Implementar checkout y confirmación según documentación oficial de pey.

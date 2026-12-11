@@ -16,6 +16,10 @@ Páginas: `/donar` y `/gracias`. El checkout hospedado usa la API oficial:
 ### Netlify
 Netlify sirve únicamente el frontend; la clave permanece en Cloud, no debes agregarla a las variables del sitio. Usa comando de build `bun run build` y carpeta `dist`. `public/_redirects` permite abrir `/donar` y `/gracias` directamente. Las variables públicas de conexión de la app conservan su configuración actual. El dominio de Netlify indicado está permitido en la función; para otro dominio actualiza la lista permitida y vuelve a desplegarla.
 
+`netlify.toml` fija el comando, la carpeta publicada y la redirección de todas las páginas a React, incluyendo `/auth`, `/admin` y `/reset-password`. Publica el último commit conectado al sitio; la versión anterior responde 404 al abrir `/auth` directamente.
+
+Para que Google y los enlaces por correo regresen a Netlify, abre Lovable Cloud → Users → Auth settings → Advanced → Redirect URLs y agrega `https://dryandhighfiveaasupport.netlify.app/**`. Esta dirección externa no se agrega automáticamente y no se puede modificar desde las herramientas del agente. El inicio con Google usa el intermediario administrado de la app publicada, no un endpoint inexistente en Netlify; no necesita claves privadas en el cliente.
+
 ### Privacidad, verificación y pendientes
 Verificación realizada: formulario en móvil y escritorio, selección de montos, anonimato, cancelación y retorno sin comprobante; seis pruebas automatizadas aprobadas. Cloud reactivado y función desplegada. La llamada real a pey devuelve HTTP 400 con tipo `INVALID_STATE`; no se abrió checkout ni se hizo ningún cargo. Pendiente revisar el estado de la cuenta de cobro en portal.pey.mx y repetir la prueba. La respuesta no permite confirmar la causa concreta del estado inválido.
 

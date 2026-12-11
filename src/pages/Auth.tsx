@@ -24,6 +24,10 @@ const emailOnlySchema = z.object({
   email: z.string().trim().email("Email inválido").max(255),
 }).required();
 
+const loginSchema = credentialsSchema.extend({
+  password: z.string().min(1, "Escribe tu contraseña"),
+});
+
 
 
 const Auth = () => {
@@ -61,20 +65,40 @@ const Auth = () => {
   // If user is already logged in, send them to the correct area by role
   useEffect(() => {
     let mounted = true;
+    let finishing = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const finish = async (session: Awaited<ReturnType<typeof supabase.auth.getSession>>["data"]["session"]) => {
+      if (!mounted || !session || finishing) return;
+      finishing = true;
+      try {
+        await finishSignedInUser(session);
+      } catch {
+        if (mounted) toast({ title: "No se pudo completar el acceso", description: "Intenta de nuevo en un momento.", variant: "destructive" });
+      } finally {
+        finishing = false;
+        if (mounted) setRoleLoading(false);
+      }
+    };
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!mounted) return;
 
-      if (session) return finishSignedInUser(session);
+      if (session) return finish(session);
 
       setRoleLoading(false);
-    });
+    }).catch(() => { if (mounted) setRoleLoading(false); });
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (session) return void finishSignedInUser(session);
+      // Run database requests after the auth callback releases its session lock.
+      if (session) {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => { void finish(session); }, 0);
+        return;
+      }
 
       if (mounted) setRoleLoading(false);
     });
     return () => {
       mounted = false;
+      if (timer) clearTimeout(timer);
       sub.subscription.unsubscribe();
     };
   }, [navigate]);
@@ -83,7 +107,7 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
 
-    const parsed = credentialsSchema.safeParse({ email, password });
+    const parsed = (isLogin ? loginSchema : credentialsSchema).safeParse({ email, password });
     if (!parsed.success) {
       toast({
         title: "Datos inválidos",
@@ -94,7 +118,7 @@ const Auth = () => {
       return;
     }
 
-    const creds = { email: parsed.data.email!, password: parsed.data.password! };
+    const creds = { email: parsed.data.email, password: parsed.data.password };
     try {
       if (isLogin) {
         const { error } = await supabase.auth.signInWithPassword(creds);
@@ -124,6 +148,7 @@ const Auth = () => {
 
 
   const handleGoogleLogin = async () => {
+    setLoading(true);
     try {
       const result = await signInWithManagedGoogle();
       if (result.error) {
@@ -142,6 +167,8 @@ const Auth = () => {
         description: err?.message ?? "No se pudo iniciar sesión con Google",
         variant: "destructive",
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -156,12 +183,11 @@ const Auth = () => {
       return;
     }
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email!, {
+      const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       if (error) throw error;
 
-      if (error) throw error;
       toast({
         title: "Revisa tu correo 📩",
         description: "Te enviamos un enlace seguro para restablecer tu contraseña.",
@@ -186,6 +212,7 @@ const Auth = () => {
             variant="outline"
             className="w-full font-body"
             onClick={handleGoogleLogin}
+            disabled={loading}
           >
             <svg className="h-4 w-4 mr-2" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
@@ -215,6 +242,7 @@ const Auth = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@dryandhighfive.com"
                 required
+                autoComplete="email"
                 className="font-body"
               />
             </div>
@@ -228,17 +256,20 @@ const Auth = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
+                  autoComplete={isLogin ? "current-password" : "new-password"}
                   className="font-body pr-10"
                 />
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-muted-foreground hover:text-foreground"
                   aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                  tabIndex={-1}
+                  aria-pressed={showPassword}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
+                </Button>
               </div>
             </div>
             <Button type="submit" className="w-full font-body" disabled={loading}>

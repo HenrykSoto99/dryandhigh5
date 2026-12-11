@@ -1,14 +1,18 @@
 import { createLovableAuth } from "@lovable.dev/cloud-auth-js";
-import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/safe-client";
 
-const lovableAuth = createLovableAuth();
+// External hosting does not provide Lovable's /~oauth proxy endpoints.
+const lovableAuth = createLovableAuth({
+  oauthBrokerUrl: window.location.hostname.endsWith(".netlify.app")
+    ? "https://dryandhigh5.lovable.app/~oauth/initiate"
+    : undefined,
+});
 
 export async function signInWithManagedGoogle() {
   const result = (await lovableAuth.signInWithOAuth("google", {
     redirect_uri: window.location.origin,
     extraParams: { prompt: "select_account" },
-  })) as { redirected?: boolean; error?: Error | unknown; tokens?: Session };
+  }));
 
   if (result.redirected || result.error) return result;
 
