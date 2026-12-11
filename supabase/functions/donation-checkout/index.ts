@@ -51,7 +51,7 @@ Deno.serve(async req => {
       const failure = await response.json().catch(() => null);
       const providerType = typeof failure?.error?.type === "string" ? failure.error.type : "UNKNOWN";
       const missingAccount = failure?.error?.message === "Missing bankAccountId or stripeAccountId in auth information";
-      const error = response.status === 429 ? "El servicio de cobro está ocupado. Intenta más tarde." : missingAccount ? "La clave de pey necesita una cuenta de cobro vinculada y activa. No se ha realizado ningún cargo." : providerType === "AUTH_ERROR" || response.status === 401 || response.status === 403 ? "pey no pudo validar la clave de la cuenta de cobro. El administrador debe revisar la conexión; no se ha realizado ningún cargo." : "pey no pudo crear el enlace de pago. No se ha realizado ningún cargo; intenta de nuevo.";
+      const error = response.status === 429 ? "El servicio de cobro está ocupado. Intenta más tarde." : providerType === "INVALID_STATE" ? "pey rechazó la creación del enlace (INVALID_STATE). El administrador debe revisar el estado de su cuenta de cobro en portal.pey.mx. No se ha realizado ningún cargo." : missingAccount ? "La clave de pey necesita una cuenta de cobro vinculada y activa. No se ha realizado ningún cargo." : providerType === "AUTH_ERROR" || response.status === 401 || response.status === 403 ? "pey no pudo validar la clave de la cuenta de cobro. El administrador debe revisar la conexión; no se ha realizado ningún cargo." : "pey no pudo crear el enlace de pago. No se ha realizado ningún cargo; intenta de nuevo.";
       return reply({ error, providerStatus: response.status, providerType }, response.status === 429 ? 429 : 502);
     }
     const data = await response.json();
