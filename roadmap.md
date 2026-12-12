@@ -1,6 +1,7 @@
 # Acceso a la app
-- [ ] Corregir bloqueo de sesión, Google y comprobación visual de contraseña.
-- [ ] Verificar acceso en Netlify y documentar cualquier autorización externa pendiente.
+- [x] Corregir bloqueo de sesión y ojillo; pruebas de regresión aprobadas y cuenta de prueba llega a su panel.
+- [x] Corregir intermediario de Google para Netlify; Google abre su pantalla de acceso en la app publicada.
+- [ ] Completar acceso en Netlify: requiere publicar el último commit y añadir https://dryandhighfiveaasupport.netlify.app/** a Redirect URLs en Cloud; se verificó rechazo redirect_uri is not allowed.
 
 # Donativos
 - [x] Crear página Donar, accesos y agradecimiento con estados claros.
