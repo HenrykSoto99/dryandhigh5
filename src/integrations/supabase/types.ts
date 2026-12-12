@@ -160,6 +160,61 @@ export type Database = {
           },
         ]
       }
+      donations: {
+        Row: {
+          amount: number
+          codi_qr_id: string | null
+          concept: string | null
+          created_at: string | null
+          donor_email: string | null
+          donor_name: string | null
+          expires_at: string | null
+          id: string
+          metadata: Json | null
+          paid_at: string | null
+          provider: string | null
+          qr_image: string | null
+          qr_string: string | null
+          status: string
+          transaction_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          codi_qr_id?: string | null
+          concept?: string | null
+          created_at?: string | null
+          donor_email?: string | null
+          donor_name?: string | null
+          expires_at?: string | null
+          id?: string
+          metadata?: Json | null
+          paid_at?: string | null
+          provider?: string | null
+          qr_image?: string | null
+          qr_string?: string | null
+          status?: string
+          transaction_id?: string | null
+        }
+        Update: {
+          amount?: number
+          codi_qr_id?: string | null
+          concept?: string | null
+          created_at?: string | null
+          donor_email?: string | null
+          donor_name?: string | null
+          expires_at?: string | null
+          id?: string
+          metadata?: Json | null
+          paid_at?: string | null
+          provider?: string | null
+          qr_image?: string | null
+          qr_string?: string | null
+          status?: string
+          transaction_id?: string | null
+        }
+        Relationships: []
+      }
       emotional_logs: {
         Row: {
           created_at: string

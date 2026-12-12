@@ -17,3 +17,6 @@ verify_jwt = false
 
 [functions.preventive-alerts]
 verify_jwt = false
+
+[functions.pey-webhook]
+verify_jwt = false
