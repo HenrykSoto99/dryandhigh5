@@ -6,7 +6,7 @@ Aplicación de acompañamiento digital para personas que desean dejar de beber a
 
 ## Descripción
 
-Dry & High Five es una app creada en Lovable.dev para acompañar a las personas que quieren dejar el alcohol. Su Agente de IA, disponible en Telegram, mantiene contacto diario con el miembro para que pueda expresar cómo se siente y cómo vive su día sin alcohol.
+Dry & High Five es una app creada para acompañar a las personas que quieren dejar el alcohol. Su Agente de IA, disponible en Telegram, mantiene contacto diario con el miembro para que pueda expresar cómo se siente y cómo vive su día sin alcohol.
 
 Cuando el agente detecta señales de una posible recaída, ansiedad o necesidad de atención personal, sugiere al miembro comunicarse con las autoridades correspondientes o con los servicios de apoyo adecuados. La app es una herramienta de acompañamiento y no sustituye la atención profesional ni los servicios de emergencia.
 
